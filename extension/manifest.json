@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "AIK NA — Multilingual Voice Accessibility Assistant",
+  "version": "1.0.0",
+  "description": "Multilingual AI-powered voice accessibility layer for the web. Navigate, fill forms, and interact through natural speech in Indian languages.",
+  "permissions": [
+    "sidePanel",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "AIK NA Assistant"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

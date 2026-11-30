@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AIK NA — Pitch Deck (Round 2 Hackathon)</title>
+  <style>
+    :root {
+      --primary: #0d9488;
+      --primary-dark: #0f766e;
+      --primary-light: #ccfbf1;
+      --accent: #14b8a6;
+      --text-dark: #0f172a;
+      --text-muted: #475569;
+      --bg-page: #f8fafc;
+      --card-bg: #ffffff;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-dark);
+      line-height: 1.5;
+      padding: 20px;
+    }
+
+    .toolbar {
+      max-width: 1000px;
+      margin: 0 auto 20px auto;
+      padding: 12px 20px;
+      background: #1e293b;
+      color: #fff;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .btn-print {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-print:hover {
+      background: var(--primary-dark);
+    }
+
+    .deck-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    .slide {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 40px 50px;
+      min-height: 560px;
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -2px rgba(0,0,0,0.05);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .slide-header {
+      border-bottom: 2px solid var(--primary-light);
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .slide-header h2 {
+      font-size: 1.6rem;
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    .slide-category {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .slide-body {
+      flex: 1;
+      font-size: 1.05rem;
+      color: var(--text-dark);
+    }
+
+    .slide-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      margin-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Cover slide specific */
+    .slide-cover {
+      background: linear-gradient(135deg, #0f766e 0%, #115e59 100%);
+      color: #ffffff;
+      text-align: center;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .slide-cover h1 {
+      font-size: 3.2rem;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    .slide-cover .subtitle {
+      font-size: 1.4rem;
+      color: #99f6e4;
+      font-weight: 500;
+      max-width: 700px;
+    }
+
+    .slide-cover .tagline {
+      font-size: 1.1rem;
+      color: #f0fdfa;
+      opacity: 0.9;
+      font-style: italic;
+      margin-top: 15px;
+    }
+
+    .badge-pill {
+      background: rgba(255,255,255,0.2);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      display: inline-block;
+      margin-bottom: 15px;
+    }
+
+    /* Structured content styling */
+    h3 {
+      font-size: 1.2rem;
+      color: var(--primary);
+      margin: 16px 0 8px 0;
+    }
+
+    p {
+      margin-bottom: 12px;
+      line-height: 1.6;
+    }
+
+    ul {
+      margin-left: 20px;
+      margin-bottom: 16px;
+    }
+
+    li {
+      margin-bottom: 8px;
+      line-height: 1.5;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 10px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px;
+      margin-top: 10px;
+    }
+
+    .info-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      padding: 16px;
+      border-radius: 6px;
+    }
+
+    .metric-box {
+      background: var(--primary-light);
+      border-radius: 8px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .metric-box .number {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .metric-box .label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-top: 4px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 0.95rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      text-align: left;
+    }
+
+    th {
+      background: #f1f5f9;
+      font-weight: 600;
+    }
+
+    @media print {
+      body {
+        padding: 0;
+        background: #fff;
+      }
+      .toolbar {
+        display: none;
+      }
+      .deck-container {
+        gap: 0;
+        max-width: 100%;
+      }
+      .slide {
+        page-break-after: always;
+        break-after: page;
+        min-height: 100vh;
+        border: none;
+        box-shadow: none;
+        border-radius: 0;
+        padding: 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <div><strong>AIK NA (आईक ना)</strong> — Hackathon Round 2 Pitch Deck</div>
+    <button class="btn-print" onclick="window.print()">📥 Print / Save as PDF</button>
+  </div>
+
+  <div class="deck-container">
+
+    <!-- SLIDE 1: Title -->
+    <div class="slide slide-cover">
+      <div>
+        <div class="badge-pill">Web Accessibility & Multilingual Voice AI</div>
+        <h1>AIK NA (आईक ना)</h1>
+        <div class="subtitle">Technology that listens before it expects people to interact.</div>
+        <div class="tagline">"Your voice. Your language. Your independence."</div>
+      </div>
+      <div style="font-size: 0.9rem; opacity: 0.85;">
+        Hackathon Round 2 Prototype Submission | November 2026
+      </div>
+    </div>
+
+    <!-- SLIDE 2: Problem & Solution -->
+    <div class="slide">
+      <div class="slide-header">
+        <h2>1. The Problem & Our Solution</h2>
+        <span class="slide-category">Core Value Proposition</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="info-card">
+            <h3>The Problem: The Digital Exclusion Trap</h3>
+            <ul>
+              <li><strong>Physical Barriers:</strong> Millions of elderly individuals and people with tremors (Parkinson's, arthritis) struggle with fine-motor tasks like clicking small buttons, dropdowns, and typing into forms.</li>
+              <li><strong>Linguistic Divide:</strong> Over 90% of Indians think and speak in regional languages, but digital public services (hospitals, utilities, registrations) demand English form typing.</li>
+              <li><strong>Rigid Voice Tools:</strong> Existing voice assistants demand rigid syntax (e.g. <em>"Set field X to Y"</em>) and break immediately if the user hesitates, code-switches, or makes a mid-sentence correction.</li>
+            </ul>
+          </div>
+          <div class="info-card" style="border-left-color: var(--accent);">
+            <h3>Our Solution: AIK NA</h3>
+            <ul>
+              <li><strong>True Voice-First Navigation:</strong> A Manifest V3 Chrome Extension that inspects any webpage dynamically using accessibility trees, labels, and placeholders without requiring site redesigns.</li>
+              <li><strong>Natural Code-Switching (Hinglish/Marathi):</strong> Users speak naturally (e.g. <em>"Mujhe Dr. Sharma ke saath appointment chahiye, mera naam Srujan hai"</em>).</li>
+              <li><strong>Live Conversational Correction:</strong> Supports amendments on the fly (<em>"Wait, pincode 221006 kar do"</em>) updating only the targeted field without restarting.</li>
+              <li><strong>Audible Confirmation Gate:</strong> Safeguards sensitive transactions with spoken confirmation before submission.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>AIK NA — Pitch Deck</span>
+        <span>Slide 2</span>
+      </div>
+    </div>
+
+    <!-- SLIDE 3: Target Users & Market Size -->
+    <div class="slide">
+      <div class="slide-header">
+        <h2>2. Who It Is For & Market Sizing</h2>
+        <span class="slide-category">User Demographics & TAM</span>
+      </div>
+      <div class="slide-body">
+        <p>AIK NA serves populations who are currently alienated by conventional keyboard-and-mouse interfaces:</p>
+        
+        <div class="grid-3" style="margin-bottom: 20px;">
+          <div class="metric-box">
+            <div class="number">140M+</div>
+            <div class="label">Senior Citizens in India (60+)</div>
+          </div>
+          <div class="metric-box">
+            <div class="number">10M+</div>
+            <div class="label">Living with Tremors & Parkinson's</div>
+          </div>
+          <div class="metric-box">
+            <div class="number">500M+</div>
+            <div class="label">Non-English Digital Citizens</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="info-card">
+            <h3>Target User Personas</h3>
+            <ul>
+              <li><strong>Elderly Citizens:</strong> Need to book hospital appointments or pension services without having to wait for family members to type for them.</li>
+              <li><strong>Motor-Impaired Users:</strong> Users with limited hand mobility who experience fatigue or physical pain using touchpads and keyboards.</li>
+              <li><strong>First-time Regional Language Users:</strong> Prefer conversing naturally in Marathi, Hindi, Tamil, or Bengali rather than struggling through English portals.</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h3>Market Opportunity (TAM / SAM / SOM)</h3>
+            <ul>
+              <li><strong>TAM (Global Assistive Tech):</strong> \$32 Billion global accessibility software market expanding rapidly under mandatory digital accessibility mandates (EAA, WCAG 2.2).</li>
+              <li><strong>SAM (India Digital Inclusivity):</strong> 200M+ regional internet users requiring assisted public utility navigation.</li>
+              <li><strong>SOM (Initial 2-Year Focus):</strong> 1.5M hospital and healthcare portal visitors across metro and tier-2/3 Indian cities.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>AIK NA — Pitch Deck</span>
+        <span>Slide 3</span>
+      </div>
+    </div>
+
+    <!-- SLIDE 4: Dependencies, Cost & Failure Resilience -->
+    <div class="slide">
+      <div class="slide-header">
+        <h2>3. Dependencies & Resilience Strategy</h2>
+        <span class="slide-category">Technical Architecture & Continuity</span>
+      </div>
+      <div class="slide-body">
+        <p>A critical architectural principle of AIK NA is <strong>Zero Mandatory Cloud Lock-in</strong>. The system is designed to never leave users stranded even if external services fail or become costly.</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Component</th>
+              <th>Primary Tool / Service</th>
+              <th>Failure Mode / Cost Risk</th>
+              <th>Our Built-In Resilience Plan</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Speech Recognition (STT)</strong></td>
+              <td>Browser Web Speech API (W3C standard)</td>
+              <td>Browser engine unavailable or offline</td>
+              <td>Automatic fallback to accessible on-screen text input with speech test diagnostics.</td>
+            </tr>
+            <tr>
+              <td><strong>Spoken Output (TTS)</strong></td>
+              <td>SpeechSynthesis API (Local device voices)</td>
+              <td>Zero cost (built into device OS/browser)</td>
+              <td>No cloud API fees. Includes instant mute toggle, pause controls, and visual transcripts.</td>
+            </tr>
+            <tr>
+              <td><strong>Intent Understanding</strong></td>
+              <td>Deterministic Rule-Based Local Engine</td>
+              <td>Zero external API costs; 100% offline capability</td>
+              <td>Ships with an offline multi-language regex parser. Cloud LLMs (Gemini) are purely optional plug-ins.</td>
+            </tr>
+            <tr>
+              <td><strong>DOM Interaction</strong></td>
+              <td>Native DOM events & ARIA tree inspection</td>
+              <td>Webpage structure changes</td>
+              <td>Semantic attribute heuristic (label, placeholder, type) matching; does not rely on fragile pixel coordinates.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="info-card" style="margin-top: 15px;">
+          <strong>Why this matters for judges:</strong> Even with \$0 operational budget or during internet latency spikes, AIK NA functions completely on device without relying on expensive OpenAI or Google Cloud subscription keys.
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>AIK NA — Pitch Deck</span>
+        <span>Slide 4</span>
+      </div>
+    </div>
+
+    <!-- SLIDE 5: Launch Plan & Growth -->
+    <div class="slide">
+      <div class="slide-header">
+        <h2>4. Launch Plan & Go-To-Market</h2>
+        <span class="slide-category">Execution & Traction Strategy</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="info-card">
+            <h3>Phase 1: Pilot & Healthcare Partnerships (Months 1–3)</h3>
+            <ul>
+              <li><strong>Hospital Integration:</strong> Pilot AIK NA Chrome Extension with partner geriatric clinics and diagnostic centers (e.g. City Care demonstration model).</li>
+              <li><strong>Open Web Store Release:</strong> Publish on the Chrome Web Store and Edge Add-ons as a free accessibility utility.</li>
+              <li><strong>NGO & Patient Group Outreach:</strong> Partner with Parkinson's and arthritis support foundations in Maharashtra and NCR for user feedback.</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h3>Phase 2: Government & Public Services (Months 4–6)</h3>
+            <ul>
+              <li><strong>Public Sector Compatibility:</strong> Optimize semantic mappings for CoWIN, Indian Railway booking (IRCTC), and municipal tax portals.</li>
+              <li><strong>Elderly Care Community Workshops:</strong> Run assisted digital literacy drives at senior citizen community centers demonstrating voice-only utility booking.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top: 20px;">
+          <div class="info-card">
+            <h3>Phase 3: B2B Widget SDK (Months 7–9)</h3>
+            <ul>
+              <li>Allow websites to embed AIK NA as a native 1-line script `<script src="aikna.js">` so end-users don't even have to install an extension.</li>
+              <li>B2B enterprise licensing for banking and hospital chains to comply with National Accessibility Standards.</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h3>Phase 4: Multi-Browser & Mobile (Months 10+)</h3>
+            <ul>
+              <li>Port to Firefox, Safari, and Android accessibility services.</li>
+              <li>Expansion to all 22 official Indian scheduled languages.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>AIK NA — Pitch Deck</span>
+        <span>Slide 5</span>
+      </div>
+    </div>
+
+    <!-- SLIDE 6: Summary & Conclusion -->
+    <div class="slide">
+      <div class="slide-header">
+        <h2>5. Summary: Why AIK NA Wins</h2>
+        <span class="slide-category">Closing</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-3" style="margin-top: 15px;">
+          <div class="info-card" style="border-left-color: #0d9488;">
+            <h3>Empathetic Design</h3>
+            <p>Built specifically for motor-impaired and elderly individuals: high contrast, large buttons, conversational correction, and zero typing fatigue.</p>
+          </div>
+          <div class="info-card" style="border-left-color: #0284c7;">
+            <h3>Linguistic Inclusion</h3>
+            <p>Understands natural multilingual code-switching across Hindi, Marathi, Hinglish, and English with 100% pure localized responses.</p>
+          </div>
+          <div class="info-card" style="border-left-color: #10b981;">
+            <h3>Zero Cost / Ready Now</h3>
+            <p>100% runnable right now with Docker (`docker compose up`) without any mandatory external paid API keys or cloud infrastructure.</p>
+          </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 50px;">
+          <h3 style="font-size: 1.5rem; color: var(--primary-dark);">AIK NA — Listen. Speak. Empower.</h3>
+          <p style="color: var(--text-muted); font-size: 1.1rem; margin-top: 8px;">
+            GitHub: Public Repository | Single-command Docker startup | Fully Accessible
+          </p>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>AIK NA — Pitch Deck</span>
+        <span>Slide 6</span>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>

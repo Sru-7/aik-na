@@ -1,0 +1,32 @@
+{
+  "name": "aikna-extension",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "AIK NA Chrome Extension — Multilingual Voice Accessibility Assistant",
+  "private": true,
+  "scripts": {
+    "dev": "vite build --watch --config vite.sidepanel.config.ts & node scripts/watch-scripts.js",
+    "build": "node scripts/build.js",
+    "build:panel": "vite build --config vite.sidepanel.config.ts",
+    "build:scripts": "esbuild src/background/serviceWorker.ts --bundle --outfile=dist/background.js --format=esm --target=chrome120 && esbuild src/content/contentScript.ts --bundle --outfile=dist/content.js --format=iife --target=chrome120 --global-name=AikNaContent",
+    "build:copy": "node scripts/copy-assets.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "lucide-react": "^0.395.0"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.268",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "autoprefixer": "^10.4.19",
+    "esbuild": "^0.21.5",
+    "postcss": "^8.4.38",
+    "tailwindcss": "^3.4.4",
+    "typescript": "^5.4.5",
+    "vite": "^5.3.1"
+  }
+}

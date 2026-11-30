@@ -1,0 +1,26 @@
+{
+  "name": "aik-na",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AIK NA — Multilingual Voice-First Web Accessibility Assistant",
+  "scripts": {
+    "install:all": "npm --prefix backend install && npm --prefix frontend install && npm --prefix extension install",
+    "build:backend": "npm --prefix backend run build",
+    "build:frontend": "npm --prefix frontend run build",
+    "build:extension": "npm --prefix extension run build",
+    "build": "npm run build:backend && npm run build:frontend && npm run build:extension",
+    "start:backend": "npm --prefix backend start",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev"
+  },
+  "keywords": [
+    "accessibility",
+    "a11y",
+    "voice-assistant",
+    "multilingual",
+    "chrome-extension",
+    "web-speech-api"
+  ],
+  "author": "AIK NA Team",
+  "license": "MIT"
+}
